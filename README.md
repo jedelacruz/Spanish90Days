@@ -2,6 +2,15 @@
 
 A phone-first app for going from A1 to B1 Spanish in 90 days, aimed at English–Spanish bilingual call center jobs. It's styled like Duolingo: a lesson path, XP, streaks and daily quests.
 
+## Prefer paper? The PDF
+[guide/Spanish90-Complete-Guide.pdf](guide/Spanish90-Complete-Guide.pdf) contains the whole course in 110 pages and needs no app or Claude:
+- the 90-day checklist and all 65 lessons
+- weekly quizzes, 3 checkpoint exams and verb tables
+- vocabulary, the call center phrasebook, role-plays and interview answers
+- the watch list, free speaking options and an answer key
+
+To rebuild it, run `node build/guide.mjs`, then print `guide/Spanish90-Complete-Guide.html` to PDF from Chrome (headless `--print-to-pdf` works).
+
 ## What's inside
 - **Learn**: 13 units (one per week) with 65 bite-size lessons. Each has notes, then exercises: word tiles, listening, typing, matching and translation. After every unit come a review, a weekly quiz, a customer-call role-play, and checkpoints after Units 4, 8 and 13.
 - **Practice**: spaced-repetition flashcards, verb drills (40 verbs, 11 tenses), redoing your mistakes, short stories from Mexico, and a list of things to watch and listen to.
