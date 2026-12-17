@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupita's Café</title>
+<meta name="claude:search" content="A personal Spanish practice room with a fox chat buddy who talks at the learner's level and corrects each message, spaced-repetition flashcards, verb conjugation drills that unlock unit by unit, short tappable stories from Mexico, and a tally of chat mistakes by theme. Dark, glowing arcade look with floating kawaii stickers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+LOOK BRIEF — Night arcade (default)
+1. Purpose and feeling: Emman's daily Spanish practice room, opened most evenings during a 90-day push to B1; playful, glowing, calm.
+2. Hard rules: Spanish always in plain regular Noto Sans (never bold, display, glow or gradient); no decoration on or behind text; decoration hidden from screen readers, ignores the pointer, stops for reduced motion; visible 3:1 focus; 3:1 control edges; WCAG AA contrast; dark ink on bright buttons.
+3. What stays: everything in Night arcade.
+4. The scene: a dark room of glowing kawaii stickers floating at the edges (hanging stars, sparkles, hearts, a ringed planet, bolts, clouds, notes, cherries), four slow blurred light orbs, a faint star field, two soft light ribbons and a light grain.
+5. Colours by role: page near-black plum #140C20; panels frosted plum glass with a faint pink outline; ink #FFF1F7; titles warm cream; muted lilac #C9B5D6; main button pink→peach with dark ink; second button cyan→lilac with dark ink; learner bubble blue→violet with white text; buddy bubble a faint light tint; success mint; errors soft coral; focus cyan; progress cyan→pink→yellow.
+6. Type and shape: English titles in Fredoka bold with a cyan/pink chromatic offset and soft pink glow; pills and 24px panel corners; mascot in a rainbow ring.
+7. Decoration and motion: lots of stickers but only in gutters and sky; one sparkle at each main panel's top-right and three dots at its bottom-left; tilted GO! sticker on the chat start screen; slow float, swing and twinkle.
+8. References: kawaii sticker sheets (shapes and chunky cheer, not clutter); neon arcade signs (glow and colour pairs, not harsh contrast).
+9. Priorities: readability of Spanish, then function, then contrast, then feeling, then decoration.
+*/
+:root{--bg:#140C20;--panel:rgba(40,24,58,.82);--panel-solid:#28183A;--ink:#FFF1F7;--cream:#FFE9C7;--muted:#C9B5D6;--edge:#A48BBE;--pink:#FF8AB6;--peach:#FFA472;--cyan:#86E6F0;--lilac:#BBA3FF;--mint:#8EF0C2;--coral:#FF9A8A;--yellow:#FFE27A;--dark:#1B0F27;--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+[lang=es],.tl{font-family:"Noto Sans",system-ui,sans-serif;font-weight:400;text-shadow:none}
+h1,h2,h3,.disp{font-family:Fredoka,"Noto Sans",sans-serif;font-weight:700;color:var(--cream);margin:0}
+h2{font-size:22px;margin-bottom:12px}
+h3{font-size:17px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:12px;height:12px;flex:none;background:var(--yellow);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+a{color:var(--cyan)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.42;animation:drift 40s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#FF5FA2;top:-120px;right:-100px}
+.o2{width:480px;height:480px;background:#2C3FD0;bottom:-160px;left:-160px;animation-duration:52s}
+.o3{width:240px;height:240px;background:#FFA472;top:40%;right:-80px;opacity:.25;animation-duration:46s}
+.o4{width:260px;height:260px;background:#9C7BFF;top:30%;left:-100px;opacity:.25;animation-duration:58s}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 70% 80%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 85% 15%,#fff7 50%,transparent),radial-gradient(1px 1px at 40% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 10% 85%,#fff6 50%,transparent),radial-gradient(1px 1px at 55% 12%,#fff5 50%,transparent)}
+.ribbon{position:absolute;left:-10%;width:120%;border-radius:50%;filter:blur(2px);opacity:.18}
+.rb1{height:90px;bottom:12%;background:linear-gradient(90deg,#5B7BFF,#FF8AB6,#FFA472);transform:rotate(-6deg)}
+.rb2{height:28px;top:16%;background:linear-gradient(90deg,#FFA472,#86E6F0);transform:rotate(4deg);opacity:.14}
+.grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stk{position:absolute;width:34px;height:34px;filter:drop-shadow(0 0 8px currentColor)}
+.stk.float{animation:float 7s ease-in-out infinite}
+.stk.tw{animation:tw 3.5s ease-in-out infinite}
+.topdeco{position:absolute;top:0;left:0;right:0;height:90px;pointer-events:none;z-index:0;overflow:hidden}
+.hang{position:absolute;top:0;transform-origin:top center;animation:swing 6s ease-in-out infinite}
+.hang::before{content:"";position:absolute;left:50%;top:0;width:1px;height:var(--l);background:#ffffff40}
+.hang svg{position:absolute;top:var(--l);left:50%;transform:translateX(-50%);width:26px;height:26px;color:var(--yellow);filter:drop-shadow(0 0 6px var(--yellow))}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes tw{50%{opacity:.35;transform:scale(.85)}}
+@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes hop{30%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media (max-width:1320px){.stk.side{display:none}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:110px 20px 40px}
+header{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.ring{width:104px;height:104px;border-radius:50%;padding:4px;flex:none;background:conic-gradient(var(--pink),var(--yellow),var(--cyan),var(--lilac),var(--pink));box-shadow:0 0 26px #ff8ab655}
+.ring>div{width:100%;height:100%;border-radius:50%;background:var(--panel-solid);display:grid;place-items:center;overflow:hidden}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--edge);color:var(--muted);margin-bottom:6px}
+.title{font-size:clamp(32px,6vw,58px);line-height:1.05;text-shadow:-2px 0 #86E6F0aa,2px 0 #FF8AB6aa,0 0 22px #FF8AB666}
+.tag{color:var(--muted);margin:6px 0 0}
+nav.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+nav.tabs button{height:48px;padding:0 20px;border-radius:99px;border:1.5px solid var(--edge);background:transparent;cursor:pointer;font-weight:500}
+nav.tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--pink),var(--peach));color:var(--dark);border-color:transparent;box-shadow:0 0 18px #ff8ab655}
+.sh{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{position:relative;background:var(--panel);border:1px solid #FF8AB633;border-radius:var(--r);padding:22px;box-shadow:0 10px 40px -18px #FF8AB680;backdrop-filter:blur(10px)}
+.panel.main::after{content:"";position:absolute;top:-12px;right:-10px;width:28px;height:28px;background:var(--yellow);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 6px var(--yellow));pointer-events:none}
+.dots{position:absolute;bottom:-7px;left:18px;display:flex;gap:6px;pointer-events:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--pink)}.dots i:nth-child(2){background:var(--cyan)}.dots i:nth-child(3){background:var(--yellow)}
+.btn{height:48px;padding:0 22px;border-radius:99px;border:none;cursor:pointer;font-weight:500;color:var(--dark);background:linear-gradient(90deg,var(--pink),var(--peach));box-shadow:0 4px 0 #C2507F,0 0 16px #ff8ab644;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #C2507F}
+.btn.two{background:linear-gradient(90deg,var(--cyan),var(--lilac));box-shadow:0 4px 0 #6C78C4,0 0 16px #86e6f044}
+.btn.round{width:48px;padding:0;font-size:22px}
+.tb{background:none;border:none;padding:0 2px;min-height:44px;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+input[type=text],textarea,select{width:100%;min-height:48px;border-radius:16px;border:1.5px solid var(--edge);background:#1B1027;padding:10px 14px;font-size:16px}
+textarea{resize:vertical}
+select{width:auto;padding-right:30px}
+input::placeholder,textarea::placeholder{color:#B9A6C9}
+.bar{height:10px;border-radius:99px;background:#ffffff18;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yellow));border-radius:99px}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:14px;padding:20px 20px 40px}
+/* chat */
+.msgs{display:flex;flex-direction:column;gap:14px;max-height:60vh;overflow:auto;padding:4px 2px 8px}
+.b{max-width:86%;padding:12px 16px;border-radius:20px}
+.b.buddy{background:#ffffff12;border:1px solid #ffffff22;align-self:flex-start;border-bottom-left-radius:6px}
+.b.me{background:linear-gradient(135deg,#3C58D6,#6F4CC9);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.b .tr{color:var(--muted);font-size:14px;margin-top:6px;border-top:1px dashed #ffffff30;padding-top:6px}
+.fb{align-self:flex-end;max-width:86%;background:#1B1027;border:1px solid var(--edge);border-radius:16px;padding:10px 14px;font-size:14px}
+.fix{margin-top:8px}
+.fix s{color:var(--coral)}
+.fix .ok{color:var(--mint)}
+.note{align-self:center;font-size:13px;color:var(--muted);text-align:center;border:1px dashed var(--edge);border-radius:12px;padding:6px 12px}
+.compose{display:flex;gap:16px;align-items:flex-end;margin-top:14px}
+.compose textarea{min-height:48px;height:48px}
+.start{text-align:center;padding:30px 10px;position:relative}
+.go{position:absolute;top:-30px;right:2%;transform:rotate(12deg);font-family:Fredoka;font-weight:700;font-size:22px;color:var(--dark);background:var(--yellow);padding:4px 14px;border-radius:12px;box-shadow:0 0 14px #ffe27a88;pointer-events:none}
+.think{color:var(--muted);font-size:14px;font-style:italic}
+/* cards */
+.card{min-height:250px;border-radius:22px;background:#120A1C;border:2px solid #86E6F055;box-shadow:inset 0 0 40px #86E6F022,0 0 24px #86E6F022;display:grid;place-items:center;text-align:center;padding:26px;cursor:pointer;position:relative}
+.card .dt{position:absolute;top:14px;right:16px;display:flex;gap:6px}.card .dt i{width:9px;height:9px;border-radius:50%;background:var(--pink)}.card .dt i:nth-child(2){background:var(--yellow)}.card .dt i:nth-child(3){background:var(--cyan)}
+.card .w{font-size:clamp(28px,5vw,40px)}
+/* drills */
+.verb{font-size:clamp(30px,5vw,42px)}
+.ok{color:var(--mint)}.bad{color:var(--coral)}
+/* read */
+.story{font-size:19px;line-height:2}
+.seg{cursor:pointer;border-bottom:1px dotted #ffffff40;border-radius:4px;padding:0 1px;background:none;border-top:0;border-left:0;border-right:0;color:inherit;font:inherit;line-height:inherit}
+.seg:hover{background:#ffffff14}
+.ln{margin-bottom:6px}.ln .tr{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.pop{position:sticky;bottom:12px;margin-top:12px;background:var(--panel-solid);border:1.5px solid var(--cyan);border-radius:18px;padding:12px 16px;z-index:5}
+details{border-top:1px solid #ffffff20;padding:10px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+/* mistakes */
+.th{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;border:none;padding:8px 0;cursor:pointer;text-align:left;min-height:44px}
+.list{list-style:none;margin:0;padding:0}.list li{border-top:1px solid #ffffff1c;padding:10px 0}
+.err{color:var(--coral);font-size:14px}
+@media (max-width:600px){
+ .wrap{padding:96px 14px 110px}
+ header{gap:12px}.ring{width:72px;height:72px}
+ nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#1B0F27F2;border-top:1px solid var(--edge);padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around;flex-wrap:nowrap;margin:0}
+ nav.tabs button{padding:0 10px;font-size:14px;flex:1}
+ .lg{display:none}.sh{display:inline}
+ .b,.fb{max-width:94%}
+ footer{padding-bottom:110px}
+ .compose{flex-wrap:wrap}.compose textarea{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+ <div class="stars"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+ <div class="ribbon rb1"></div><div class="ribbon rb2"></div><div class="grain"></div>
+ <svg class="stk tw side" style="left:2%;top:22%;color:var(--cyan)" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
+ <svg class="stk float side" style="left:3%;top:45%;color:var(--pink)" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>
+ <svg class="stk float side" style="left:1.5%;top:68%;color:var(--lilac);width:44px;height:44px;animation-delay:-2s" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="4" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-20 16 16)"/></svg>
+ <svg class="stk tw side" style="right:2%;top:30%;color:var(--yellow);animation-delay:-1s" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+ <svg class="stk float side" style="right:2.5%;top:52%;color:var(--cyan);animation-delay:-3s" viewBox="0 0 24 24"><path fill="currentColor" d="M9 18V5l11-2v13" stroke="currentColor"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
+ <svg class="stk float side" style="right:1.5%;top:74%;color:var(--coral);animation-delay:-4s" viewBox="0 0 24 24"><circle cx="7" cy="17" r="4" fill="currentColor"/><circle cx="16" cy="18" r="4" fill="currentColor"/><path d="M7 13C8 7 12 4 18 3M16 14c0-5 1-8 2-11" stroke="#8EF0C2" stroke-width="1.5" fill="none"/></svg>
+ <svg class="stk tw side" style="right:6%;top:88%;color:var(--pink)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+ <svg class="stk float side" style="left:6%;top:88%;color:#fff;width:48px;opacity:.8" viewBox="0 0 48 30"><path fill="currentColor" d="M14 28h24a9 9 0 000-18 13 13 0 00-24-3A10 10 0 0014 28z"/></svg>
+</div>
+
+<div class="topdeco" aria-hidden="true">
+ <div class="hang" style="left:8%;--l:40px;animation-delay:-1s"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg></div>
+ <div class="hang" style="left:34%;--l:22px;animation-delay:-3s"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg></div>
+ <div class="hang" style="left:63%;--l:48px;animation-delay:-2s"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg></div>
+ <div class="hang" style="left:90%;--l:30px;animation-delay:-4s"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></svg></div>
+</div>
+<div class="wrap">
+<header>
+ <div class="ring"><div id="mascot"></div></div>
+ <div>
+  <div class="pill"><span lang="es">Sala de práctica</span><span>·</span><span>Practice room</span></div>
+  <h1 class="title">Lupita's Café</h1>
+  <p class="tag">Chat, drill and read your way from A1 to B1, one unit a week.</p>
+ </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Practice tools">
+ <button role="tab" id="t-chat" aria-controls="chat" data-tab="chat">Chat</button>
+ <button role="tab" id="t-cards" aria-controls="cards" data-tab="cards"><span class="lg">Flashcards</span><span class="sh">Cards</span></button>
+ <button role="tab" id="t-drills" aria-controls="drills" data-tab="drills"><span class="lg">Verb drills</span><span class="sh">Drills</span></button>
+ <button role="tab" id="t-read" aria-controls="read" data-tab="read">Read</button>
+ <button role="tab" id="t-mistakes" aria-controls="mistakes" data-tab="mistakes">Mistakes</button>
+</nav>
+
+<section id="chat" role="tabpanel" aria-labelledby="t-chat" class="grid">
+ <div class="panel main">
+  <div class="row" style="margin-bottom:10px">
+   <button class="tb" id="trT">Translations: off</button>
+   <button class="tb" id="upU"></button>
+   <button class="tb" id="voiceT" hidden>Voice: off</button>
+   <button class="tb" id="newC" hidden>New chat</button>
+  </div>
+  <div id="startScr" class="start">
+   <div class="go" aria-hidden="true">GO!</div>
+   <p class="tl" lang="es" style="font-size:20px;margin:16px 0 6px">¡Hola! Soy Lupita, una zorra muy curiosa. ¿Hablamos un poco?</p>
+   <p class="muted small" style="margin:0 0 18px">Hi! I'm Lupita, a very curious fox. Shall we chat a little?</p>
+   <p class="muted small">Lupita talks at your level, always asks you a question, and gives you feedback after each message.</p>
+   <p class="err" id="noClaude" hidden>The chat works when this page is opened in Claude.</p>
+   <button class="btn" id="startB">Start chatting</button>
+  </div>
+  <div id="chatBox" hidden>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <p class="think" id="thinking" hidden lang="es">Lupita está pensando…</p>
+   <p class="err" id="chatErr" hidden></p>
+   <div class="compose">
+    <textarea id="inp" lang="es" placeholder="Escribe aquí…" aria-label="Your message in Spanish"></textarea>
+    <button class="btn two" id="spk" hidden>Speak</button>
+    <button class="btn" id="send">Send</button>
+   </div>
+   <div class="row" style="margin-top:14px"><button class="btn two" id="endB">End &amp; get recap</button><span class="muted small" id="fixCount"></span></div>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+ <aside class="panel">
+  <h2>Recap</h2>
+  <div id="recap"><p class="muted small">Finish a chat with "End &amp; get recap" to see your mistakes, what went well and sentences to practise.</p></div>
+  <h3>Earlier chats</h3>
+  <ul class="list" id="past"></ul>
+ </aside>
+</section>
+
+<section id="cards" role="tabpanel" aria-labelledby="t-cards" class="grid" hidden>
+ <div class="panel main">
+  <div class="row" style="margin-bottom:14px">
+   <label for="deck" class="muted small">Deck</label>
+   <select id="deck"><option value="due">Due now</option><option value="all">Everything</option><option value="notes">From my notes</option><option value="own">Added by me</option></select>
+   <button class="tb" id="cListen" hidden>Listen</button>
+  </div>
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip"></div>
+  <div class="row" style="margin-top:16px"><button class="btn two" id="again">Again</button><button class="btn" id="gotit">Got it</button></div>
+  <p class="muted small" id="cStat" style="margin-bottom:0"></p>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+ <aside class="panel">
+  <h2>Add words</h2>
+  <label for="addW" class="muted small">Words or phrases in any language, one per line</label>
+  <textarea id="addW" rows="4" placeholder="facturación&#10;to hang up"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="mkCards">Make cards</button></div>
+  <p class="small" id="addMsg" hidden></p>
+  <h3>Your cards</h3>
+  <ul class="list" id="ownList"></ul>
+ </aside>
+</section>
+
+<section id="drills" role="tabpanel" aria-labelledby="t-drills" class="grid" hidden>
+ <div class="panel main">
+  <div id="dq" style="text-align:center"></div>
+  <div class="row" style="margin-top:16px">
+   <input type="text" id="dIn" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la forma…" aria-label="Your answer" style="flex:1 1 220px">
+   <button class="btn" id="dChk">Check</button>
+  </div>
+  <div id="dRes" style="margin-top:14px" aria-live="polite"></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+ <aside class="panel">
+  <h2>Where you are</h2>
+  <div class="row"><button class="btn round" id="uMinus" aria-label="Previous unit">−</button><span class="disp" id="uNum" style="font-size:24px"></span><button class="btn round" id="uPlus" aria-label="Next unit">+</button></div>
+  <p id="uInfo" class="small"></p>
+  <button class="btn" id="finU">Finished this one</button>
+  <p id="nextF" class="muted small"></p>
+  <h3>Your accuracy by form</h3>
+  <div id="acc"></div>
+ </aside>
+</section>
+
+<section id="read" role="tabpanel" aria-labelledby="t-read" class="grid" hidden>
+ <div class="panel main">
+  <p class="muted small" style="margin-top:0">Stories from Mexico, using only the grammar you know plus a few new words. Tap any word for its meaning.</p>
+  <div class="row" style="margin-bottom:14px">
+   <label for="kind" class="muted small">Story</label>
+   <select id="kind"><option value="any">Surprise me</option><option value="history">History</option><option value="anecdote">Anecdotes</option><option value="legend">Urban legends</option></select>
+   <button class="btn" id="newS">New story</button>
+   <button class="tb" id="sTr">Translations: off</button>
+   <button class="tb" id="sListen" hidden>Listen</button>
+  </div>
+  <p class="think" id="sThink" hidden>Lupita is writing a story…</p>
+  <p class="err" id="sErr" hidden></p>
+  <div id="story"><p class="muted">Press "New story" to get your first one.</p></div>
+  <div class="pop" id="pop" hidden role="dialog" aria-label="Word meaning">
+   <div class="row" style="justify-content:space-between"><strong class="tl" lang="es" id="popW" style="font-weight:500"></strong><button class="tb" id="popX">Close</button></div>
+   <div id="popM" class="muted"></div>
+   <button class="tb" id="popAdd">Add to flashcards</button>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+ <aside class="panel">
+  <h2>Questions</h2>
+  <div id="qs"><p class="muted small">Three easy questions appear with each story.</p></div>
+  <p class="muted small" id="sNote"></p>
+  <h3>Earlier stories</h3>
+  <ul class="list" id="sPast"></ul>
+ </aside>
+</section>
+
+<section id="mistakes" role="tabpanel" aria-labelledby="t-mistakes" class="grid" hidden>
+ <div class="panel main">
+  <h2>Mistakes by theme</h2>
+  <p class="muted small" id="sorting" hidden>Sorting older mistakes into themes…</p>
+  <div id="themes"></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+ <aside class="panel">
+  <h2 id="mtTitle">Examples</h2>
+  <ul class="list" id="mtList"><li class="muted small">Tap a theme to see every example with its fix.</li></ul>
+ </aside>
+</section>
+</div>
+<footer><span id="foot"></span><span id="hubWrap" hidden> · <a id="hubLink" href="#">Open your 90-day study hub</a></span></footer>
+
+<script>
+/*@DATA@*/
+{
+const HUB_URL = '/*@HUB@*/';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U = DATA.units, V = DATA.verbs, VOC = DATA.vocab;
+const THEMES = ['word choice','preposition','conjugation','tense / mood choice','gender / agreement','politeness / register','spelling / accents','word order / structure','other'];
+const PROFILE = `Emman, 20, lives in San Pedro, Laguna (Philippines); native English/Filipino speaker. Learning Latin American (Mexican) Spanish to get an English–Spanish bilingual call center job in 90 days (started 17 Dec 2026), studying 3+ hours a day. Placement: solid A1; past tenses, object pronouns and subjunctive not learned yet. Strong listening for slow speech, weak reading. Slips seen in placement writing: "Me nombre es" → "Mi nombre es"; no accents or ñ ("anos" → "años", "espanol" → "español"); "me gusta español para más oportunidades" → "quiero aprender español para tener más oportunidades". Interests mentioned: more opportunities, earning money.`;
+let S = { name:'', unit:1, moved:null, boxes:{}, own:[], drill:{}, stories:[], tr:false, voice:false, recaps:[] };
+let db = null, sample = null, tts = null, dict = null;
+try { const l = JSON.parse(localStorage.getItem('lupita') || 'null'); if (l) S = Object.assign(S, l); } catch (e) {}
+let saveT;
+function save() {
+  try { localStorage.setItem('lupita', JSON.stringify(S)); } catch (e) {}
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { if (db) db.doc('state/main').set({ json: JSON.stringify(Object.assign({}, S, { recaps: [] })) }).catch(() => {}); }, 600);
+}
+const unit = n => U[Math.min(Math.max(n, 1), U.length) - 1];
+
+/* ---------- mascot ---------- */
+function fox(mood) {
+  const eyes = { happy: '<path d="M38 52q5-6 10 0M62 52q5-6 10 0" stroke="#2A1530" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    curious: '<circle cx="43" cy="52" r="4.5" fill="#2A1530"/><circle cx="67" cy="51" r="5.5" fill="#2A1530"/><circle cx="45" cy="50" r="1.5" fill="#fff"/><circle cx="69" cy="49" r="1.8" fill="#fff"/>',
+    thinking: '<path d="M38 52h10M62 52h10" stroke="#2A1530" stroke-width="3.5" stroke-linecap="round"/>',
+    surprised: '<circle cx="43" cy="52" r="6" fill="#2A1530"/><circle cx="67" cy="52" r="6" fill="#2A1530"/><circle cx="45" cy="50" r="2" fill="#fff"/><circle cx="69" cy="50" r="2" fill="#fff"/>',
+    proud: '<path d="M38 54q5-6 10 0M62 54q5-6 10 0" stroke="#2A1530" stroke-width="3.5" fill="none" stroke-linecap="round"/>' };
+  const mouth = { happy: '<path d="M49 66q6 6 12 0" stroke="#2A1530" stroke-width="3" fill="none" stroke-linecap="round"/>', curious: '<path d="M52 67q3 2 6 0" stroke="#2A1530" stroke-width="3" fill="none" stroke-linecap="round"/>', thinking: '<path d="M51 68h8" stroke="#2A1530" stroke-width="3" stroke-linecap="round"/>', surprised: '<ellipse cx="55" cy="68" rx="4" ry="5" fill="#2A1530"/>', proud: '<path d="M47 65q8 9 16 0" stroke="#2A1530" stroke-width="3" fill="#FF8AB6" stroke-linecap="round"/>' };
+  const extra = { curious: '<text x="86" y="26" font-family="Fredoka" font-size="20" fill="#86E6F0">?</text>', proud: '<path fill="#FFE27A" d="M90 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path fill="#FFE27A" d="M16 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>', happy: '<path fill="#FFE27A" d="M90 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>', thinking: '<circle cx="88" cy="24" r="3" fill="#C9B5D6"/><circle cx="96" cy="16" r="4.5" fill="#C9B5D6"/>', surprised: '<path d="M88 14l3 10M96 20l-6 6" stroke="#FFE27A" stroke-width="2.5" stroke-linecap="round"/>' };
+  const anim = mood === 'thinking' ? 'transform-origin:55px 90px;transform:rotate(-6deg)' : '';
+  return `<svg viewBox="0 0 110 110" width="92%" height="92%" aria-hidden="true" style="animation:${mood==='surprised'?'hop .6s ease':'bob 3s ease-in-out infinite'}"><g style="${anim}">
+  <path d="M22 44L18 10l28 22zM88 44l4-34-28 22z" fill="#F08A3E"/><path d="M24 38l-2-20 15 13zM86 38l2-20-15 13z" fill="#FFE1C7"/>
+  <ellipse cx="55" cy="62" rx="38" ry="36" fill="#F08A3E"/>
+  <path d="M28 62q27 40 54 0q-6 28-27 30q-21-2-27-30z" fill="#FFF1E3"/>
+  <ellipse cx="55" cy="60" rx="7" ry="4.5" fill="#2A1530" transform="translate(0 0)" opacity="0"/>
+  ${eyes[mood] || eyes.happy}<ellipse cx="55" cy="61" rx="4.5" ry="3.5" fill="#2A1530"/>${mouth[mood] || mouth.happy}
+  <ellipse cx="33" cy="64" rx="6" ry="3.5" fill="#FF8AB6" opacity=".7"/><ellipse cx="77" cy="64" rx="6" ry="3.5" fill="#FF8AB6" opacity=".7"/>
+  <path d="M45 94l10 6 10-6-2 10-8-4-8 4z" fill="#86E6F0"/><circle cx="55" cy="99" r="3" fill="#BBA3FF"/>
+  ${extra[mood] || ''}</g></svg>`;
+}
+let moodT;
+function mood(m, ms) { $('mascot').innerHTML = fox(m); clearTimeout(moodT); if (ms) moodT = setTimeout(() => mood('happy'), ms); }
+mood('happy');
+
+/* ---------- tabs ---------- */
+const TABS = ['chat','cards','drills','read','mistakes'];
+function show(t) {
+  if (!TABS.includes(t)) t = 'chat';
+  TABS.forEach(x => { $(x).hidden = x !== t; $('t-' + x).setAttribute('aria-selected', x === t); $('t-' + x).tabIndex = x === t ? 0 : -1; });
+  if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  if (t === 'cards') drawCard(); if (t === 'mistakes') drawMistakes();
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
+document.querySelector('nav.tabs').addEventListener('keydown', e => {
+  const i = TABS.indexOf(location.hash.slice(1)); if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const n = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; show(n); $('t-' + n).focus();
+});
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---------- language tagging ---------- */
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) n.querySelectorAll?.('.tl:not([lang])').forEach(x => x.lang = 'es'); if (n.classList?.contains('tl') && !n.lang) n.lang = 'es'; }))).observe(document.body, { childList: true, subtree: true });
+
+/* ---------- speech ---------- */
+async function speak(text) {
+  if (tts) { try { await tts.speak(text, { language: 'es' }); return; } catch (e) { if (e && e.code === 'not_granted') { tts = null; setSpeechUI(); } } return; }
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'es-MX'; const v = speechSynthesis.getVoices().find(v => /^es/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+const canSpeak = () => !!tts || (typeof speechSynthesis !== 'undefined' && speechSynthesis.getVoices().some(v => /^es/i.test(v.lang)));
+function setSpeechUI() { const c = canSpeak(); $('voiceT').hidden = !c; $('cListen').hidden = !c; $('sListen').hidden = !c || !curStory; document.querySelectorAll('.lis').forEach(b => b.hidden = !c); }
+try { speechSynthesis.onvoiceschanged = setSpeechUI; } catch (e) {}
+
+/* ---------- Claude ---------- */
+async function askJSON(prompt) {
+  if (!sample) throw { code: 'none' };
+  return await sample.json(prompt, { cache: false });
+}
+function errText(e) {
+  if (e && e.code === 'not_granted') return 'Lupita needs permission to use Claude. Reload the page and allow it.';
+  if (e && e.code === 'rate_limited') return 'Too many requests just now. Wait a minute, then send again.';
+  if (e && e.code === 'none') return 'The chat works when this page is opened in Claude.';
+  return 'Something went wrong. Send it again.';
+}
+function knownGrammar() { return U.filter(u => u.n <= S.unit).map(u => `Unit ${u.n} (${u.level}) ${u.title}: ${u.grammar}`).join('\n'); }
+const STRETCH = 'Stretch rule: aim about 3% above the learner\'s level. About 97 words in 100 must be words an A1–A2 learner at this unit knows; about 3 in 100 may be useful new words a step above, made clear by context. Grammar must stay within the units listed (up to the current one). Use Latin American (Mexican) Spanish: ustedes, never vosotros.';
+
+/* ---------- chat ---------- */
+let chat = { msgs: [], fixes: [], running: false, done: false };
+function norm(s) { return String(s || '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu, ''); }
+function drawMsgs() {
+  const box = $('msgs'); box.innerHTML = '';
+  chat.msgs.forEach((m, i) => {
+    if (m.role === 'note') { const d = document.createElement('div'); d.className = 'note'; d.textContent = m.text; box.append(d); return; }
+    const d = document.createElement('div'); d.className = 'b ' + (m.role === 'me' ? 'me' : 'buddy');
+    const p = document.createElement('div'); p.className = 'tl'; p.lang = 'es'; p.textContent = m.text; d.append(p);
+    if (m.role === 'buddy') {
+      const tr = document.createElement('div'); tr.className = 'tr'; tr.textContent = m.tr || ''; tr.hidden = !(S.tr || m.showTr); d.append(tr);
+      const r = document.createElement('div'); r.className = 'row'; r.style.gap = '16px';
+      const tb = document.createElement('button'); tb.className = 'tb'; tb.textContent = 'Translate'; tb.onclick = () => { m.showTr = !m.showTr; tr.hidden = !(S.tr || m.showTr); };
+      const lb = document.createElement('button'); lb.className = 'tb lis'; lb.textContent = 'Listen'; lb.hidden = !canSpeak(); lb.onclick = () => speak(m.text);
+      r.append(tb, lb); d.append(r);
+    }
+    box.append(d);
+    if (m.role === 'me' && m.fb) {
+      const f = document.createElement('div'); f.className = 'fb';
+      const n = document.createElement('div'); n.textContent = m.fb.note || ''; f.append(n);
+      (m.fb.fixes || []).forEach(x => {
+        const fx = document.createElement('div'); fx.className = 'fix';
+        fx.innerHTML = `<s class="tl" lang="es">${esc(x.wrong)}</s> → <span class="ok tl" lang="es">${esc(x.right)}</span><div class="muted">${esc(x.why)}</div>`;
+        f.append(fx);
+      });
+      box.append(f);
+    }
+  });
+  box.scrollTop = box.scrollHeight;
+  const nf = chat.fixes.length; $('fixCount').textContent = chat.msgs.length ? `${nf} fix${nf === 1 ? '' : 'es'} so far` : '';
+  snap();
+}
+function timeNow() { const d = new Date(); return d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+const TOPICS = ['what they did today','the weather and the season','their weekend plans','something they ate recently','a hobby','a place they would like to visit','their family or pets','a film, series or book they are enjoying','shopping','a coming festival or holiday (it is the Christmas season in the Philippines)','their morning routine','something funny from this week'];
+function recentMistakes() { return S.recaps.slice(0, 3).flatMap(r => r.mistakes || []).slice(0, 15).map(m => `${m.wrong} → ${m.right}`).join('; '); }
+function buddyPrompt(opening, newest) {
+  const recentTitles = S.recaps.slice(0, 5).map(r => r.title).join(', ');
+  const parts = [
+`You are Lupita, a fox and a curious, warm friend who wants to get to know the learner. You are not a comedian and not a teacher in the conversation.`,
+`LANGUAGE RULES: Reply only in Spanish (Latin American / Mexican). One to three short sentences. Use only the grammar listed below. Use tú with the learner (friendly register); never vosotros. ${STRETCH} If the learner writes in English or Tagalog, answer in very simple Spanish and gently nudge them back to Spanish. Never lecture inside the conversation.`,
+`PLAYBOOK: Listen first: pick one concrete detail from their newest message and react to it briefly. Then ask a follow-up question about that same detail, one step deeper (what happened → how it went → why it matters). Now and then, before the question, share one small detail of your own fox life on the same subject, shorter than what they shared. Ask open but easy questions, one at a time, about experiences, preferences, plans and opinions. Never quiz, never test the language, never compare abilities, never fire unrelated questions. Remember what they told you and bring it back when it connects. Never pry: health, money troubles and relationship troubles only if they bring them up. If their answer is short or unsure, make it easier on the same subject (two simple choices or a yes/no question). Change subject only if they seem stuck, starting from something they said and naming the link. No jokes for the sake of a joke, no random stories. Every reply: short reaction to their detail, optionally one small thing about you on that detail, and one follow-up question about that same detail. Reread before answering: if the question is not about what the sentence before it is about, rewrite it. Greet only when the chat opens, never mid-chat.`,
+`FACTS AND FEEDBACK: Never invent facts about the learner; only refer to what they said, in the same meaning. Ask for a missing detail instead of assuming. Fixes correct grammar or words, never meaning; if meaning is unclear, say so in the note. Words they quote or ask about, and jokes on purpose, are not mistakes. If a slip looks like a near-miss (an English or Tagalog word, a similar-looking word, a typo), ask in the note ("did you mean X?"). At most three fixes, the most useful ones. Missing accents and ñ count as spelling fixes, but group them into one fix. Each explanation in English: start with what they meant ("You wanted to say …"), then where Spanish works differently from English, and give the whole natural sentence. Two short sentences at most. Natural but different phrasing is not a mistake. Each fix's "wrong" must be copied exactly from their NEWEST message.`,
+`LEARNER: ${S.name ? 'Their name is ' + S.name + '.' : 'You do not know their name yet; ask for it.'} Local time: ${timeNow()} (Philippines). Do not talk about the morning in the evening.`,
+`PROFILE: ${PROFILE}`,
+S.moved ? `They just started Unit ${S.moved}: ${unit(S.moved).title} (${unit(S.moved).grammar}). Use its new grammar in some questions where it fits naturally.` : '',
+`KNOWN GRAMMAR (units up to the current one, Unit ${S.unit}):\n${knownGrammar()}`,
+recentMistakes() ? `MISTAKES FROM RECENT CHATS (chances to retry naturally): ${recentMistakes()}` : ''];
+  if (opening) {
+    const topic = TOPICS.filter(t => !recentTitles.toLowerCase().includes(t.split(' ')[0]))[Math.floor(Math.random() * TOPICS.length)] || TOPICS[0];
+    parts.push(`OPENING: ${S.name ? `Greet ${S.name} by name the way people greet at this time of day, share one small thing about your own day on today's opening topic (${topic}) and ask about theirs.` : `Greet them the way people greet at this time of day, introduce yourself as Lupita, and ask their name.`} No fixes in the opening.`);
+  } else {
+    parts.push(`CONVERSATION SO FAR:\n${chat.msgs.filter(m => m.role !== 'note').map(m => (m.role === 'me' ? 'Learner: ' : 'Lupita: ') + m.text).join('\n')}`);
+    const notes = chat.msgs.filter(m => m.role === 'note').map(m => m.text).join(' ');
+    if (notes) parts.push(`NOTES FROM THE PAGE (not from the learner): ${notes}`);
+    parts.push(`NEWEST LEARNER MESSAGE (the only text feedback may comment on): ${newest}`);
+    parts.push(`FIXES ALREADY GIVEN IN THIS CHAT (do not repeat): ${chat.fixes.map(f => f.wrong + ' → ' + f.right).join('; ') || 'none'}`);
+  }
+  parts.push(`Answer ONLY with JSON: {"plan":"one English sentence: which detail you react to, what you share, what you ask — all one subject","reply":"Spanish reply","translation":"English translation of the reply","mood":"happy|curious|thinking|surprised|proud","name":"learner's name if they just gave it, else empty","feedback":{"note":"one short warm note in English","fixes":[{"wrong":"exact words from their newest message","right":"the corrected whole sentence","why":"explanation"}]}}`);
+  return parts.filter(Boolean).join('\n\n');
+}
+async function buddyTurn(opening, newest) {
+  chat.running = true; $('thinking').hidden = false; $('chatErr').hidden = true; mood('thinking'); $('send').disabled = true;
+  try {
+    const r = await askJSON(buddyPrompt(opening, newest));
+    if (r.name && !S.name) { S.name = String(r.name).slice(0, 40); save(); }
+    if (!opening) {
+      const me = chat.msgs.filter(m => m.role === 'me').pop();
+      const given = new Set(chat.fixes.map(f => norm(f.wrong)));
+      const fixes = ((r.feedback && r.feedback.fixes) || []).filter(f => f && f.wrong && norm(newest).includes(norm(f.wrong)) && !given.has(norm(f.wrong))).slice(0, 3);
+      me.fb = { note: (r.feedback && r.feedback.note) || '', fixes };
+      chat.fixes.push(...fixes);
+      if (fixes.length) mood('surprised', 1200);
+    }
+    chat.msgs.push({ role: 'buddy', text: String(r.reply || ''), tr: String(r.translation || '') });
+    setTimeout(() => mood(['happy','curious','thinking','surprised','proud'].includes(r.mood) ? r.mood : 'happy'), chat.fixes.length ? 1200 : 0);
+    if (S.voice) speak(String(r.reply || ''));
+    if (S.moved) { S.moved = null; save(); }
+  } catch (e) {
+    $('chatErr').textContent = errText(e); $('chatErr').hidden = false; mood('curious');
+    if (!opening) { const me = chat.msgs.pop(); $('inp').value = me ? me.text : ''; }
+  }
+  chat.running = false; $('thinking').hidden = true; $('send').disabled = false; drawMsgs();
+}
+$('startB').onclick = () => { $('startScr').hidden = true; $('chatBox').hidden = false; chat = { msgs: [], fixes: [], running: false, done: false }; drawMsgs(); buddyTurn(true); };
+function send() {
+  const t = $('inp').value.trim(); if (!t || chat.running || chat.done) return;
+  $('inp').value = ''; chat.msgs.push({ role: 'me', text: t }); drawMsgs(); buddyTurn(false, t);
+}
+$('send').onclick = send;
+$('inp').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+$('trT').onclick = () => { S.tr = !S.tr; save(); $('trT').textContent = 'Translations: ' + (S.tr ? 'on' : 'off'); drawMsgs(); };
+$('voiceT').onclick = () => { S.voice = !S.voice; save(); $('voiceT').textContent = 'Voice: ' + (S.voice ? 'on' : 'off'); };
+$('newC').onclick = () => { $('newC').hidden = true; $('chatBox').hidden = true; $('startScr').hidden = false; chat = { msgs: [], fixes: [], running: false, done: false }; snap(); };
+$('endB').onclick = async () => {
+  if (chat.running || !chat.msgs.some(m => m.role === 'me')) { $('chatErr').textContent = 'Write at least one message before asking for a recap.'; $('chatErr').hidden = false; return; }
+  chat.running = true; $('thinking').hidden = false; mood('thinking');
+  const transcript = chat.msgs.filter(m => m.role !== 'note').map(m => (m.role === 'me' ? 'Learner: ' : 'Lupita: ') + m.text).join('\n');
+  try {
+    const r = await askJSON(`You are a kind, precise teacher of Latin American Spanish. Write a recap of this chat in English for the learner.
+PROFILE: ${PROFILE}
+KNOWN GRAMMAR:\n${knownGrammar()}
+TRANSCRIPT:\n${transcript}
+FIXES NOTED DURING THE CHAT: ${chat.fixes.map(f => f.wrong + ' → ' + f.right).join('; ') || 'none'}
+Check every learner line yourself too. Merge duplicates. Invent no mistakes. Keep the learner's meaning in every correction. In the summary state only what they actually said.
+Answer ONLY with JSON: {"title":"3–5 words","summary":"two sentences","good":["2–3 specific things done well, quoting them"],"mistakes":[{"wrong":"their words","right":"correction","theme":"one of: ${THEMES.join(' | ')}","why":"starts with what they meant","remember":"how to remember it"}],"patterns":["1–3 recurring patterns"],"sayAloud":["3 short Spanish sentences to say aloud next time, each aimed at a mistake"],"goodbye":"Lupita's goodbye line in simple Spanish"}`);
+    r.date = new Date().toISOString(); r.fixes = chat.fixes.length; r.id = String(Date.now());
+    (r.mistakes || []).forEach(m => { if (!THEMES.includes(m.theme)) m.theme = ''; });
+    chat.msgs.push({ role: 'buddy', text: String(r.goodbye || '¡Hasta pronto!'), tr: '' });
+    chat.done = true; S.recaps.unshift(r); save(); drawMsgs(); showRecap(r); drawPast(); mood('proud', 4000);
+    $('newC').hidden = false;
+    if (db) db.doc('chats/' + r.id).set({ date: r.date, recap: JSON.stringify(r), transcript: transcript.slice(0, 8000) }).catch(() => {});
+  } catch (e) { $('chatErr').textContent = errText(e); $('chatErr').hidden = false; }
+  chat.running = false; $('thinking').hidden = true;
+};
+function li(html) { const l = document.createElement('li'); l.innerHTML = html; return l; }
+function showRecap(r) {
+  const el = $('recap'); el.innerHTML = '';
+  const t = document.createElement('div');
+  t.innerHTML = `<p class="disp" style="font-size:19px;margin:0">${esc(r.title)}</p><p class="small">${esc(r.summary)}</p>
+  <h3>Mistakes &amp; fixes (${(r.mistakes || []).length || 'None found'})</h3><ul class="list">${(r.mistakes || []).map(m => `<li class="small"><s class="tl bad" lang="es">${esc(m.wrong)}</s> → <span class="tl ok" lang="es">${esc(m.right)}</span><div class="muted">${esc(m.why)} ${esc(m.remember || '')}</div></li>`).join('')}</ul>
+  <h3>What went well</h3><ul class="list">${(r.good || []).map(g => `<li class="small">${esc(g)}</li>`).join('')}</ul>
+  <h3>Patterns to watch</h3><ul class="list">${(r.patterns || []).map(g => `<li class="small">${esc(g)}</li>`).join('')}</ul>
+  <h3>Say these aloud next time</h3><ul class="list">${(r.sayAloud || []).map(g => `<li class="small tl" lang="es">${esc(g)}</li>`).join('')}</ul>`;
+  el.append(t);
+}
+function drawPast() {
+  const ul = $('past'); ul.innerHTML = '';
+  if (!S.recaps.length) { ul.append(li('<span class="muted small">No chats yet.</span>')); return; }
+  S.recaps.slice(0, 12).forEach(r => { const l = document.createElement('li'); const b = document.createElement('button'); b.className = 'tb'; b.textContent = `${new Date(r.date).toLocaleDateString()} · ${r.title} · ${r.fixes || 0} fixes`; b.onclick = () => showRecap(r); l.append(b); ul.append(l); });
+}
+$('upU').onclick = () => moveUp();
+function moveUp() {
+  if (S.unit >= U.length) return;
+  S.unit++; S.moved = S.unit; save();
+  const nu = unit(S.unit); const nf = DATA.forms.filter(f => f.unit === S.unit).map(f => f.name);
+  const txt = `Now on Unit ${nu.n}: ${nu.title} — ${nu.grammar}${nf.length ? '. New drill forms: ' + nf.join(', ') : ''}.`;
+  if (!$('chatBox').hidden && !chat.done) { chat.msgs.push({ role: 'note', text: txt }); drawMsgs(); }
+  drawUnit(); newDrill();
+}
+
+/* ---------- dictation ---------- */
+let dictOn = false, dictBase = '';
+$('spk').onclick = () => {
+  if (!dict) return;
+  if (dictOn) { dict.stop().catch(() => {}); return; }
+  dictBase = $('inp').value ? $('inp').value + ' ' : '';
+  dict.start().catch(e => { if (e && e.code === 'not_granted') $('spk').hidden = true; });
+};
+
+/* ---------- flashcards ---------- */
+const DAY = 864e5, INT = [0, 1, 2, 4, 8, 16];
+function allCards() {
+  const c = VOC.filter(v => v[2] <= S.unit).map((v, i) => ({ id: 'v' + VOC.indexOf(v), w: v[0], m: v[1], ex: v[3], exm: v[4], notes: !!v[5] }));
+  return c.concat(S.own.map(o => ({ id: 'o' + o.id, w: o.w, m: o.m, ex: o.ex, exm: o.exm, own: true })));
+}
+const box = id => S.boxes[id] || { b: 0, due: 0 };
+let cur = null, flipped = false, lastCard = null;
+function deckCards() {
+  const d = $('deck').value, now = Date.now(), all = allCards();
+  return d === 'due' ? all.filter(c => box(c.id).due <= now) : d === 'notes' ? all.filter(c => c.notes) : d === 'own' ? all.filter(c => c.own) : all;
+}
+function drawCard(next) {
+  const cs = deckCards(); const el = $('card'); flipped = false;
+  if (next || !cur || !cs.find(c => c.id === cur.id)) {
+    const pool = cs.length > 1 ? cs.filter(c => c.id !== lastCard) : cs;
+    cur = pool[Math.floor(Math.random() * pool.length)] || null;
+  }
+  if (!cur) { el.innerHTML = `<div class="muted">${$('deck').value === 'due' ? 'Nothing due right now. Come back later or pick "Everything".' : 'No cards in this deck yet.'}</div>`; }
+  else el.innerHTML = `<div class="dt" aria-hidden="true"><i></i><i></i><i></i></div><div><div class="w tl" lang="es">${esc(cur.w)}</div><div class="muted small" style="margin-top:12px">Tap to flip</div></div>`;
+  const all = allCards(), now = Date.now();
+  $('cStat').textContent = `${all.filter(c => box(c.id).due <= now).length} due · ${all.filter(c => box(c.id).b >= 3).length} of ${all.length} well known`;
+}
+function flip() {
+  if (!cur) return; flipped = !flipped;
+  $('card').innerHTML = flipped ? `<div class="dt" aria-hidden="true"><i></i><i></i><i></i></div><div><div class="w tl" lang="es">${esc(cur.w)}</div><div style="font-size:20px;margin-top:8px">${esc(cur.m)}</div>${cur.ex ? `<div class="tl" lang="es" style="margin-top:14px">${esc(cur.ex)}</div><div class="muted small">${esc(cur.exm || '')}</div>` : ''}</div>`
+    : `<div class="dt" aria-hidden="true"><i></i><i></i><i></i></div><div><div class="w tl" lang="es">${esc(cur.w)}</div><div class="muted small" style="margin-top:12px">Tap to flip</div></div>`;
+}
+$('card').onclick = flip;
+$('card').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+$('deck').onchange = () => drawCard(true);
+function grade(ok) {
+  if (!cur) return; const b = box(cur.id);
+  S.boxes[cur.id] = ok ? { b: Math.min(b.b + 1, 5), due: Date.now() + INT[Math.min(b.b + 1, 5)] * DAY } : { b: 0, due: Date.now() + 60e3 };
+  lastCard = cur.id; save(); drawCard(true);
+}
+$('gotit').onclick = () => grade(true); $('again').onclick = () => grade(false);
+$('cListen').onclick = () => cur && speak(cur.w);
+function drawOwn() {
+  const ul = $('ownList'); ul.innerHTML = '';
+  if (!S.own.length) { ul.append(li('<span class="muted small">Cards you add appear here.</span>')); return; }
+  S.own.forEach(o => { const l = li(`<span class="tl" lang="es">${esc(o.w)}</span> <span class="muted small">— ${esc(o.m)}</span> `); const b = document.createElement('button'); b.className = 'tb'; b.textContent = 'Remove'; b.onclick = () => { S.own = S.own.filter(x => x !== o); delete S.boxes['o' + o.id]; save(); drawOwn(); drawCard(true); }; l.append(b); ul.append(l); });
+}
+$('mkCards').onclick = async () => {
+  const lines = $('addW').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20); const msg = $('addMsg');
+  if (!lines.length) { msg.textContent = 'Type at least one word first.'; msg.className = 'err'; msg.hidden = false; return; }
+  msg.textContent = 'Making cards…'; msg.className = 'muted small'; msg.hidden = false;
+  try {
+    const r = await askJSON(`Make Latin American Spanish flashcards for an A1–A2 learner (Unit ${S.unit}). Input words or phrases, in any language: ${JSON.stringify(lines)}. For each, give the Spanish word or phrase as used in everyday speech (with its article if it is a noun), its English meaning, a short simple Spanish example and the example's English meaning. Answer ONLY with JSON: {"cards":[{"w":"","m":"","ex":"","exm":""}]}`);
+    (r.cards || []).forEach(c => S.own.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), w: String(c.w || ''), m: String(c.m || ''), ex: String(c.ex || ''), exm: String(c.exm || '') }));
+    save(); $('addW').value = ''; msg.textContent = `Added ${(r.cards || []).length} cards.`; drawOwn(); $('deck').value = 'own'; drawCard(true);
+  } catch (e) { msg.textContent = errText(e); msg.className = 'err'; }
+};
+
+/* ---------- drills ---------- */
+const PRON = [['yo'], ['tú'], ['él', 'ella', 'usted'], ['nosotros', 'nosotras'], ['ellos', 'ellas', 'ustedes']];
+let dq = null, lastPair = '', streak = 0, dDone = false;
+function newDrill() {
+  const forms = DATA.forms.filter(f => f.unit <= S.unit), verbs = V.filter(v => v.unit <= S.unit);
+  let pick, tries = 0;
+  do {
+    const v = verbs[Math.floor(Math.random() * verbs.length)], f = forms[Math.floor(Math.random() * forms.length)];
+    if (!v.f[f.id]) continue;
+    const p = f.single ? -1 : Math.floor(Math.random() * 5);
+    pick = { v, f, p };
+  } while ((!pick || pick.v.v + pick.f.id + pick.p === lastPair) && ++tries < 50);
+  dq = pick; lastPair = pick.v.v + pick.f.id + pick.p; dDone = false;
+  const pn = pick.p < 0 ? 'usted' : DATA.persons[pick.p];
+  $('dq').innerHTML = `<div class="verb tl" lang="es">${esc(pick.v.v)}</div><div class="muted">${esc(pick.v.m)} · ${esc(pick.v.c)}</div><div class="disp" style="font-size:22px;margin:14px 0 4px">↓</div><div style="font-size:20px">${esc(pick.f.name.replace(/\s*\(.*\)/, ''))} · <span class="tl" lang="es">${esc(pn)}</span></div><button class="tb" id="tipB">Tip</button><p class="muted small" id="tipT" hidden>${esc(pick.f.name)} — ${esc(pick.f.tip)}</p>`;
+  $('tipB').onclick = () => { $('tipT').hidden = !$('tipT').hidden; };
+  $('dIn').value = ''; $('dRes').innerHTML = ''; $('dChk').textContent = 'Check';
+}
+function accepted(q) {
+  const base = q.v.f[q.f.id]; const x = q.p < 0 ? base[0] : base[q.p];
+  const prons = q.p < 0 ? ['usted'] : PRON[q.p];
+  return [x, ...prons.map(p => p + ' ' + x)];
+}
+const dn = s => String(s).normalize('NFKC').toLowerCase().replace(/[\s¡!¿?.,]/g, '');
+function check() {
+  if (dDone) { newDrill(); $('dIn').focus(); return; }
+  const a = $('dIn').value.trim(); if (!a) { $('dRes').innerHTML = '<p class="err">Type your answer first.</p>'; return; }
+  const acc = accepted(dq), ok = acc.some(x => dn(x) === dn(a));
+  const st = S.drill[dq.f.id] || [0, 0]; S.drill[dq.f.id] = [st[0] + (ok ? 1 : 0), st[1] + 1]; save();
+  streak = ok ? streak + 1 : 0;
+  if (ok) $('dRes').innerHTML = `<p class="ok" style="font-size:20px;margin:0">Correct!</p><p class="small tl" lang="es">${acc.map(esc).join(' · ')}</p>${streak >= 2 ? `<p class="small">Streak: ${streak} in a row</p>` : ''}`;
+  else {
+    $('dRes').innerHTML = `<p style="margin:0"><s class="bad tl" lang="es">${esc(a)}</s> → <span class="ok tl" lang="es" style="font-size:20px">${esc(acc[0])}</span></p><p class="muted small">${esc(dq.f.tip)}</p><button class="tb" id="whyB">Why? (ask Lupita)</button><p class="small" id="whyT" hidden></p>`;
+    $('whyB').onclick = async () => {
+      const w = $('whyT'); w.hidden = false; w.textContent = 'Lupita is thinking…';
+      try { const r = await sample(`A Spanish learner (A1–A2) conjugated "${dq.v.v}" in the ${dq.f.name} for "${dq.p < 0 ? 'usted' : DATA.persons[dq.p]}" and wrote "${a}". The correct form is "${acc[0]}". In English, in two or three short sentences, explain why, kindly, and give one memory trick. Plain text only.`); w.textContent = r.text; }
+      catch (e) { w.textContent = errText(e); }
+    };
+  }
+  if (streak >= 5) mood('proud', 2500);
+  dDone = true; $('dChk').textContent = 'Next'; drawAcc();
+}
+$('dChk').onclick = check;
+$('dIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); check(); } });
+function drawUnit() {
+  const u = unit(S.unit);
+  $('uNum').textContent = 'Unit ' + u.n;
+  $('uInfo').innerHTML = `<strong>${esc(u.title)}</strong> <span class="muted">(${esc(u.level)})</span><br><span class="muted">${esc(u.grammar)}</span>`;
+  const nx = DATA.forms.filter(f => f.unit > S.unit).sort((a, b) => a.unit - b.unit)[0];
+  $('nextF').textContent = nx ? `Next to unlock: ${nx.name.replace(/\s*\(.*\)/, '')} at Unit ${nx.unit}.` : 'Every drill form is unlocked.';
+  $('upU').textContent = `I'm on Unit ${S.unit + 1} now`; $('upU').hidden = S.unit >= U.length;
+  $('finU').hidden = S.unit >= U.length;
+  $('foot').textContent = `Road to B1 (13 units) · Unit ${u.n}: ${u.title}`;
+}
+$('uMinus').onclick = () => { if (S.unit > 1) { S.unit--; save(); drawUnit(); newDrill(); } };
+$('uPlus').onclick = () => { if (S.unit < U.length) { S.unit++; save(); drawUnit(); newDrill(); } };
+$('finU').onclick = () => moveUp();
+function drawAcc() {
+  const el = $('acc'); const fs = DATA.forms.filter(f => S.drill[f.id]);
+  el.innerHTML = fs.length ? fs.map(f => { const [r, t] = S.drill[f.id]; const p = Math.round(r / t * 100); return `<div class="small" style="margin:8px 0 4px;display:flex;justify-content:space-between"><span>${esc(f.name.replace(/\s*\(.*\)/, ''))}</span><span>${p}% · ${t}</span></div><div class="bar"><i style="width:${p}%"></i></div>`; }).join('') : '<p class="muted small">Practise a few verbs to see your accuracy.</p>';
+}
+
+/* ---------- read ---------- */
+let curStory = null, sTr = false;
+const KIND = { history: 'a real moment or person from Mexican history, told accurately with no invented facts, dates or quotes', anecdote: 'a true, funny or surprising anecdote, custom or everyday-life story from Mexico', legend: 'a well-known Mexican urban legend, ghost story or folk tale (like La Llorona or the callejón del beso), told as a legend people tell, not as fact; spooky is fine, gore is not' };
+$('newS').onclick = async () => {
+  let k = $('kind').value; if (k === 'any') k = ['history', 'anecdote', 'legend'][Math.floor(Math.random() * 3)];
+  const known = VOC.filter(v => v[2] <= S.unit).map(v => v[0]).sort(() => Math.random() - .5).slice(0, 120).join(', ');
+  $('sThink').hidden = false; $('sErr').hidden = true; $('newS').disabled = true; mood('thinking');
+  try {
+    const r = await askJSON(`Write a short reading story in Latin American Spanish for a learner at Unit ${S.unit}. Topic: ${KIND[k]}.
+8–14 short sentences. ${STRETCH}
+KNOWN GRAMMAR:\n${knownGrammar()}
+SAMPLE OF KNOWN WORDS: ${known}
+TITLES ALREADY TOLD (do not repeat): ${S.stories.map(s => s.title).join('; ') || 'none'}
+Split every sentence into segments: each word its own segment; a conjugated verb is one segment whose meaning names the base form (e.g. "fue" → "was (ser) / went (ir)"); small grammar words get a short role (e.g. "a" → "to"); punctuation is its own segment with an empty meaning; no spaces inside segments.
+Answer ONLY with JSON: {"title":"Spanish title","kind":"${k}","lines":[{"segs":[{"t":"word","m":"English meaning"}],"tr":"English translation of the line"}],"questions":[{"q":"easy Spanish question","a":"short Spanish answer","qtr":"English translation of the question and answer"}],"note":"one English sentence: the real fact behind it, or that it is a legend and where it comes from"}`);
+    curStory = r; S.stories.unshift(r); S.stories = S.stories.slice(0, 10); save(); drawStory(); mood('happy');
+  } catch (e) { $('sErr').textContent = errText(e); $('sErr').hidden = false; mood('curious'); }
+  $('sThink').hidden = true; $('newS').disabled = false;
+};
+function drawStory() {
+  const s = curStory, el = $('story'); el.innerHTML = '';
+  if (!s) return;
+  const h = document.createElement('h2'); h.className = 'tl'; h.lang = 'es'; h.style.fontFamily = '"Noto Sans",sans-serif'; h.style.fontWeight = '500'; h.textContent = s.title; el.append(h);
+  const wrap = document.createElement('div'); wrap.className = 'story';
+  (s.lines || []).forEach(l => {
+    const ln = document.createElement('div'); ln.className = 'ln';
+    const p = document.createElement('p'); p.className = 'tl'; p.lang = 'es'; p.style.margin = '0';
+    (l.segs || []).forEach((g, i) => {
+      const t = String(g.t || ''); const isP = /^[\p{P}]+$/u.test(t);
+      const prev = i > 0 ? String(l.segs[i - 1].t || '') : '';
+      if (i > 0 && !/^[.,;:!?»)\]…]/.test(t) && !/[¿¡«(\[]$/.test(prev)) p.append(' ');
+      if (isP) p.append(t); else { const b = document.createElement('button'); b.className = 'seg'; b.textContent = t; b.onclick = () => openPop(t, String(g.m || '')); p.append(b); }
+    });
+    const tr = document.createElement('div'); tr.className = 'tr'; tr.textContent = l.tr || ''; tr.hidden = !sTr;
+    ln.append(p, tr); wrap.append(ln);
+  });
+  el.append(wrap);
+  const qs = $('qs'); qs.innerHTML = '';
+  (s.questions || []).forEach(q => { const d = document.createElement('details'); d.innerHTML = `<summary class="tl" lang="es">${esc(q.q)}</summary><p class="tl ok" lang="es" style="margin:4px 0">${esc(q.a)}</p><p class="muted small" style="margin:0">${esc(q.qtr)}</p>`; qs.append(d); });
+  $('sNote').textContent = s.note || '';
+  setSpeechUI(); drawSPast();
+}
+let popWord = null;
+function openPop(w, m) {
+  popWord = { w, m }; $('popW').textContent = w; $('popM').textContent = m || '—'; $('pop').hidden = false;
+  const has = allCards().some(c => norm(c.w) === norm(w));
+  $('popAdd').textContent = has ? 'In your cards' : 'Add to flashcards'; $('popAdd').disabled = has;
+}
+$('popX').onclick = () => { $('pop').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
+$('popAdd').onclick = () => { if (!popWord) return; S.own.push({ id: Date.now().toString(36), w: popWord.w, m: popWord.m, ex: '', exm: '' }); save(); drawOwn(); $('popAdd').textContent = 'In your cards'; $('popAdd').disabled = true; };
+$('sTr').onclick = () => { sTr = !sTr; $('sTr').textContent = 'Translations: ' + (sTr ? 'on' : 'off'); drawStory(); };
+$('sListen').onclick = () => curStory && speak((curStory.lines || []).map(l => (l.segs || []).map(g => g.t).join(' ')).join(' ').replace(/\s+([.,;:!?])/g, '$1'));
+function drawSPast() {
+  const ul = $('sPast'); ul.innerHTML = '';
+  if (!S.stories.length) { ul.append(li('<span class="muted small">Your stories appear here.</span>')); return; }
+  S.stories.forEach(s => { const l = document.createElement('li'); const b = document.createElement('button'); b.className = 'tb tl'; b.lang = 'es'; b.textContent = s.title; b.onclick = () => { curStory = s; drawStory(); }; l.append(b); ul.append(l); });
+}
+
+/* ---------- mistakes ---------- */
+let sortingRun = false;
+function drawMistakes() {
+  const all = S.recaps.flatMap((r, ri) => (r.mistakes || []).map(m => Object.assign({ date: r.date, last: ri === 0 }, m)));
+  const el = $('themes');
+  if (!all.length) { el.innerHTML = '<p class="muted">Your mistakes will be counted here after a chat ends with "End &amp; get recap".</p>'; return; }
+  const by = {}; all.forEach(m => { const t = m.theme || 'other'; (by[t] = by[t] || []).push(m); });
+  const max = Math.max(...Object.values(by).map(a => a.length));
+  el.innerHTML = '';
+  Object.entries(by).sort((a, b) => b[1].length - a[1].length).forEach(([t, arr]) => {
+    const b = document.createElement('button'); b.className = 'th';
+    const lastN = arr.filter(m => m.last).length;
+    b.innerHTML = `<span>${esc(t)}</span><span class="bar"><i style="width:${arr.length / max * 100}%"></i></span><span class="small">${arr.length}${lastN ? ` · ${lastN} last chat` : ''}</span>`;
+    b.onclick = () => { $('mtTitle').textContent = t; const ul = $('mtList'); ul.innerHTML = ''; arr.forEach(m => ul.append(li(`<s class="bad tl" lang="es">${esc(m.wrong)}</s> → <span class="ok tl" lang="es">${esc(m.right)}</span><div class="muted small">${esc(m.why)}</div><div class="muted small">${new Date(m.date).toLocaleDateString()}</div>`))); };
+    el.append(b);
+  });
+  const unsorted = all.filter(m => !m.theme);
+  if (unsorted.length && sample && !sortingRun) {
+    sortingRun = true; $('sorting').hidden = false;
+    askJSON(`Classify each Spanish learner mistake into exactly one theme from: ${THEMES.join(' | ')}. Mistakes: ${JSON.stringify(unsorted.map(m => m.wrong + ' → ' + m.right))}. Answer ONLY with JSON: {"themes":["theme for each, same order"]}`)
+      .then(r => { let i = 0; S.recaps.forEach(rc => (rc.mistakes || []).forEach(m => { if (!m.theme) { const t = (r.themes || [])[i++]; m.theme = THEMES.includes(t) ? t : 'other'; } })); save(); saveRecapsDB(); drawMistakes(); })
+      .catch(() => {}).finally(() => { $('sorting').hidden = true; });
+  }
+}
+function saveRecapsDB() { if (!db) return; S.recaps.forEach(r => { if (r.id) db.doc('chats/' + r.id).update({ recap: JSON.stringify(r) }).catch(() => {}); }); }
+
+/* ---------- hot reload snapshot ---------- */
+function snap() { try { window.claude?.hot?.snapshot(() => ({ chat, inp: $('inp').value, addW: $('addW').value, open: !$('chatBox').hidden })); } catch (e) {} }
+
+/* ---------- boot ---------- */
+function drawAll() {
+  $('trT').textContent = 'Translations: ' + (S.tr ? 'on' : 'off'); $('voiceT').textContent = 'Voice: ' + (S.voice ? 'on' : 'off');
+  drawUnit(); drawPast(); drawOwn(); drawSPast(); drawAcc(); newDrill(); drawCard(true);
+  if (S.recaps[0]) showRecap(S.recaps[0]);
+  show(location.hash.slice(1) || 'chat');
+}
+function start(d) {
+  if (d && d.chat && d.chat.msgs && d.chat.msgs.length) { chat = d.chat; chat.running = false; $('startScr').hidden = true; $('chatBox').hidden = false; $('newC').hidden = !chat.done; drawMsgs(); }
+  if (d && d.inp) $('inp').value = d.inp; if (d && d.addW) $('addW').value = d.addW;
+}
+drawAll();
+$('hubLink').href = HUB_URL.startsWith('https://') ? HUB_URL : '#';
+$('hubWrap').hidden = !HUB_URL.startsWith('https://');
+try { const h = window.claude?.hot; h?.ready ? h.ready(start) : start(h?.data ?? {}); } catch (e) {}
+document.addEventListener('input', snap);
+
+(async () => {
+  if (!window.claude?.use) { $('noClaude').hidden = false; return; }
+  const [d, sm, t, di] = await Promise.all(['db', 'sample', 'tts', 'dictation'].map(n => window.claude.use(n).catch(() => null)));
+  sample = sm; tts = t; dict = di;
+  if (!sample) $('noClaude').hidden = false;
+  setSpeechUI();
+  if (dict) {
+    $('spk').hidden = false;
+    dict.onState(({ state }) => { dictOn = state === 'listening'; $('spk').textContent = dictOn ? 'Stop' : 'Speak'; });
+    dict.onPartial(({ text }) => { $('inp').value = dictBase + text; });
+    dict.onFinal(({ text }) => { dictBase += text + ' '; $('inp').value = dictBase; });
+  }
+  if (d) {
+    db = d;
+    const timer = setTimeout(() => {}, 10000);
+    try {
+      const snapS = await db.doc('state/main').get();
+      if (snapS.exists) { const remote = JSON.parse(snapS.data().json || '{}'); const recaps = S.recaps; S = Object.assign(S, remote); S.recaps = recaps; }
+      const cs = await db.collection('chats').orderBy('date', 'desc').limit(30).get();
+      const rs = cs.docs.map(x => { try { return JSON.parse(x.data().recap); } catch (e) { return null; } }).filter(Boolean);
+      if (rs.length) S.recaps = rs;
+      try { localStorage.setItem('lupita', JSON.stringify(S)); } catch (e) {}
+      drawAll();
+    } catch (e) {}
+    clearTimeout(timer);
+  }
+})();
+}
+</script>
+</body>
+</html>
